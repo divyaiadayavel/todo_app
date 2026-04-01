@@ -1,0 +1,38 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "To Do App",
+
+  "settings": "Settings",
+  "language": "Language",
+
+  "addTask": "Add Task",
+  "updateTask": "Update Task",
+  "editTask": "Edit Task",
+
+  "darkMode": "Dark Mode",
+  "enableDarkTheme": "Enable dark theme",
+
+  "hello": "Hello",
+  "today": "Today",
+
+  "searchTasks": "Search tasks...",
+
+  "all": "All",
+  "pending": "Pending",
+  "completed": "Completed",
+
+  "noTasksFound": "No tasks found!",
+
+  "taskTitle": "Task Title",
+  "description": "Description",
+  "dueDate": "Due Date",
+  "pickDate": "Pick Date >",
+  "priority": "Priority",
+  "category": "Category",
+  "titleRequired": "Title is required",
+
+  "markAsDone": "Mark as done",
+  "taskDeleted": "Task deleted",
+  "undo": "UNDO"
+}

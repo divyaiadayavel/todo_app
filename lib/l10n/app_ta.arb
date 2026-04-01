@@ -1,0 +1,38 @@
+{
+  "@@locale": "ta",
+
+  "appTitle": "To Do செயலி",
+
+  "settings": "அமைப்புகள்",
+  "language": "மொழி",
+
+  "addTask": "பணி சேர்",
+  "updateTask": "பணியை புதுப்பிக்க",
+  "editTask": "பணியை திருத்து",
+
+  "darkMode": "இருண்ட நிலை",
+  "enableDarkTheme": "இருண்ட தீம் இயக்கு",
+
+  "hello": "வணக்கம்",
+  "today": "இன்று",
+
+  "searchTasks": "பணிகளை தேடு...",
+
+  "all": "அனைத்து",
+  "pending": "நிலுவையில்",
+  "completed": "முடிந்தது",
+
+  "noTasksFound": "பணிகள் எதுவும் இல்லை!",
+
+  "taskTitle": "பணி தலைப்பு",
+  "description": "விளக்கம்",
+  "dueDate": "கடைசி தேதி",
+  "pickDate": "தேதி தேர்வு >",
+  "priority": "முக்கியத்துவம்",
+  "category": "வகை",
+  "titleRequired": "தலைப்பு அவசியம்",
+
+  "markAsDone": "முடிந்ததாக குறிக்க",
+  "taskDeleted": "பணி நீக்கப்பட்டது",
+  "undo": "மீட்டெடு"
+}
