@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import '../models/task.dart';
 import '../providers/task_provider.dart';
 import '../core/constants/colors.dart';
+import '../core/constants/spacing.dart'; // ✅ ADD THIS
 import '../screens/task_form_screen.dart';
 import '../l10n/app_localizations.dart';
 
@@ -69,8 +70,8 @@ class _TaskCardState extends State<TaskCard> {
       key: Key(task.hashCode.toString()),
       direction: DismissDirection.startToEnd,
       background: Container(
-        margin: const EdgeInsets.only(bottom: 12),
-        padding: const EdgeInsets.only(left: 20),
+        margin: const EdgeInsets.only(bottom: AppSpacing.sm),
+        padding: const EdgeInsets.only(left: AppSpacing.lg),
         alignment: Alignment.centerLeft,
         decoration: BoxDecoration(
           color: Colors.red,
@@ -109,21 +110,23 @@ class _TaskCardState extends State<TaskCard> {
         return true;
       },
       child: GestureDetector(
-        onTap: () {
-          setState(() => isExpanded = !isExpanded);
-        },
+        onTap: () => setState(() => isExpanded = !isExpanded),
         child: Card(
           color: theme.cardColor,
-          margin: const EdgeInsets.only(bottom: 12),
+          margin: const EdgeInsets.only(bottom: AppSpacing.sm),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md,
+              vertical: AppSpacing.sm,
+            ),
             child: Column(
               children: [
                 Row(
                   children: [
+                    // 📦 CATEGORY ICON
                     Container(
                       height: 36,
                       width: 36,
@@ -137,46 +140,45 @@ class _TaskCardState extends State<TaskCard> {
                         size: 18,
                       ),
                     ),
-                    const SizedBox(width: 10),
 
-                    /// ✅ TITLE + DESCRIPTION (NORMAL TEXT)
+                    AppSpacing.wMedium,
+
+                    // 📝 TITLE + DESCRIPTION
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             task.title,
-                            style: TextStyle(
+                            style: theme.textTheme.titleMedium?.copyWith(
                               fontWeight: FontWeight.bold,
-                              fontSize: 16,
-                              color: theme.textTheme.bodyLarge?.color,
                               decoration: task.isDone
                                   ? TextDecoration.lineThrough
                                   : null,
                             ),
                           ),
-                          const SizedBox(height: 4),
+                          AppSpacing.hSmall,
                           Text(
                             task.description,
-                            style: TextStyle(
+                            style: theme.textTheme.bodyMedium?.copyWith(
                               color: theme.textTheme.bodyMedium?.color
                                   ?.withOpacity(0.6),
-                              fontSize: 13,
                             ),
                           ),
                         ],
                       ),
                     ),
 
-                    const SizedBox(width: 8),
+                    AppSpacing.wSmall,
 
+                    // 📅 DATE + ACTIONS
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Container(
                           padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 5,
+                            horizontal: AppSpacing.sm,
+                            vertical: 4,
                           ),
                           decoration: BoxDecoration(
                             color: priorityColor,
@@ -184,15 +186,14 @@ class _TaskCardState extends State<TaskCard> {
                           ),
                           child: Text(
                             "${DateFormat("MMM dd").format(task.date)} • ${task.priority.name.toUpperCase()}",
-                            style: const TextStyle(
+                            style: theme.textTheme.bodySmall?.copyWith(
                               color: Colors.white,
-                              fontSize: 11,
                               fontWeight: FontWeight.bold,
                             ),
                           ),
                         ),
                         if (isExpanded) ...[
-                          const SizedBox(height: 6),
+                          AppSpacing.hSmall,
                           Row(
                             mainAxisSize: MainAxisSize.min,
                             children: [
@@ -226,7 +227,7 @@ class _TaskCardState extends State<TaskCard> {
                   ],
                 ),
                 if (isExpanded) ...[
-                  const SizedBox(height: 8),
+                  AppSpacing.hSmall,
                   Row(
                     children: [
                       Checkbox(
@@ -236,9 +237,7 @@ class _TaskCardState extends State<TaskCard> {
                       ),
                       Text(
                         l10n.markAsDone,
-                        style: TextStyle(
-                          color: theme.textTheme.bodyMedium?.color,
-                        ),
+                        style: theme.textTheme.bodyMedium,
                       ),
                     ],
                   ),

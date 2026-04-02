@@ -5,7 +5,8 @@ import 'package:intl/intl.dart';
 
 import '../models/task.dart';
 import '../providers/task_provider.dart';
-import '../l10n/app_localizations.dart'; // ✅ ADDED
+import '../l10n/app_localizations.dart';
+import '../core/constants/spacing.dart'; // ✅ ADD THIS
 
 class TaskFormScreen extends StatefulWidget {
   final Task? task;
@@ -57,7 +58,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
     required ThemeData theme,
   }) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12),
+      padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       height: 60,
       decoration: BoxDecoration(
         color: theme.cardColor,
@@ -72,7 +73,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
   Widget build(BuildContext context) {
     final isEdit = widget.task != null;
     final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!; // ✅ ADDED
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: theme.scaffoldBackgroundColor,
@@ -84,16 +85,13 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
         ),
         centerTitle: true,
         title: Text(
-          isEdit ? l10n.editTask : l10n.addTask, // ✅ UPDATED
-          style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: theme.textTheme.bodyLarge?.color,
-          ),
+          isEdit ? l10n.editTask : l10n.addTask,
+          style: theme.textTheme.headlineMedium, // ✅ FIXED
         ),
       ),
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: AppSpacing.screenPadding, // ✅ FIXED
           child: Column(
             children: [
               // 📝 TITLE
@@ -102,16 +100,14 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 child: Row(
                   children: [
                     Icon(Icons.task, color: theme.colorScheme.primary),
-                    const SizedBox(width: 10),
+                    AppSpacing.wMedium,
                     Expanded(
                       child: TextField(
                         controller: titleController,
-                        style: TextStyle(
-                          color: theme.textTheme.bodyMedium?.color,
-                        ),
+                        style: theme.textTheme.bodyMedium,
                         decoration: InputDecoration(
-                          hintText: l10n.taskTitle, // ✅ UPDATED
-                          hintStyle: TextStyle(
+                          hintText: l10n.taskTitle,
+                          hintStyle: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.textTheme.bodyMedium?.color
                                 ?.withOpacity(0.5),
                           ),
@@ -123,7 +119,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              AppSpacing.hMedium,
 
               // 📝 DESCRIPTION
               buildInputBox(
@@ -131,16 +127,14 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 child: Row(
                   children: [
                     Icon(Icons.notes, color: theme.colorScheme.primary),
-                    const SizedBox(width: 10),
+                    AppSpacing.wMedium,
                     Expanded(
                       child: TextField(
                         controller: descController,
-                        style: TextStyle(
-                          color: theme.textTheme.bodyMedium?.color,
-                        ),
+                        style: theme.textTheme.bodyMedium,
                         decoration: InputDecoration(
-                          hintText: l10n.description, // ✅ UPDATED
-                          hintStyle: TextStyle(
+                          hintText: l10n.description,
+                          hintStyle: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.textTheme.bodyMedium?.color
                                 ?.withOpacity(0.5),
                           ),
@@ -152,7 +146,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              AppSpacing.hMedium,
 
               // 📅 DATE
               InkWell(
@@ -166,21 +160,19 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                         children: [
                           Icon(Icons.calendar_today,
                               color: theme.colorScheme.primary),
-                          const SizedBox(width: 10),
+                          AppSpacing.wMedium,
                           Text(
                             selectedDate == null
-                                ? l10n.dueDate // ✅ UPDATED
+                                ? l10n.dueDate
                                 : DateFormat("MMM dd, yyyy")
                                     .format(selectedDate!),
-                            style: TextStyle(
-                              color: theme.textTheme.bodyMedium?.color,
-                            ),
+                            style: theme.textTheme.bodyMedium,
                           ),
                         ],
                       ),
                       Text(
-                        l10n.pickDate, // ✅ UPDATED
-                        style: TextStyle(
+                        l10n.pickDate,
+                        style: theme.textTheme.bodyMedium?.copyWith(
                           color: theme.colorScheme.primary,
                         ),
                       ),
@@ -189,7 +181,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              AppSpacing.hMedium,
 
               // 🚩 PRIORITY
               buildInputBox(
@@ -200,12 +192,10 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                     Row(
                       children: [
                         Icon(Icons.flag, color: theme.colorScheme.primary),
-                        const SizedBox(width: 10),
+                        AppSpacing.wMedium,
                         Text(
-                          l10n.priority, // ✅ UPDATED
-                          style: TextStyle(
-                            color: theme.textTheme.bodyMedium?.color,
-                          ),
+                          l10n.priority,
+                          style: theme.textTheme.bodyMedium,
                         ),
                       ],
                     ),
@@ -217,10 +207,8 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                         return DropdownMenuItem(
                           value: p,
                           child: Text(
-                            p.name.toUpperCase(), // (unchanged as requested)
-                            style: TextStyle(
-                              color: theme.textTheme.bodyMedium?.color,
-                            ),
+                            p.name.toUpperCase(),
+                            style: theme.textTheme.bodyMedium,
                           ),
                         );
                       }).toList(),
@@ -230,7 +218,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              AppSpacing.hMedium,
 
               // 📂 CATEGORY
               buildInputBox(
@@ -241,12 +229,10 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                     Row(
                       children: [
                         Icon(Icons.category, color: theme.colorScheme.primary),
-                        const SizedBox(width: 10),
+                        AppSpacing.wMedium,
                         Text(
-                          l10n.category, // ✅ UPDATED
-                          style: TextStyle(
-                            color: theme.textTheme.bodyMedium?.color,
-                          ),
+                          l10n.category,
+                          style: theme.textTheme.bodyMedium,
                         ),
                       ],
                     ),
@@ -258,10 +244,8 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                         return DropdownMenuItem(
                           value: c,
                           child: Text(
-                            c.name.toUpperCase(), // (unchanged as requested)
-                            style: TextStyle(
-                              color: theme.textTheme.bodyMedium?.color,
-                            ),
+                            c.name.toUpperCase(),
+                            style: theme.textTheme.bodyMedium,
                           ),
                         );
                       }).toList(),
@@ -271,7 +255,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 ),
               ),
 
-              const SizedBox(height: 30),
+              AppSpacing.hLarge,
 
               // 🚀 BUTTON
               ElevatedButton(
@@ -285,7 +269,7 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                 onPressed: () {
                   if (titleController.text.trim().isEmpty) {
                     ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(content: Text(l10n.titleRequired)), // ✅ UPDATED
+                      SnackBar(content: Text(l10n.titleRequired)),
                     );
                     return;
                   }
@@ -310,10 +294,9 @@ class _TaskFormScreenState extends State<TaskFormScreen> {
                   Navigator.pop(context);
                 },
                 child: Text(
-                  isEdit ? l10n.updateTask : l10n.addTask, // ✅ UPDATED
-                  style: const TextStyle(
+                  isEdit ? l10n.updateTask : l10n.addTask,
+                  style: theme.textTheme.titleMedium?.copyWith(
                     color: Colors.white,
-                    fontSize: 16,
                     fontWeight: FontWeight.bold,
                   ),
                 ),

@@ -7,6 +7,7 @@ import '../providers/task_provider.dart';
 import '../widgets/task_card.dart';
 import 'task_form_screen.dart';
 import '../l10n/app_localizations.dart';
+import '../core/constants/spacing.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -27,9 +28,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final l10n = AppLocalizations.of(context)!;
     final todayDate = DateFormat("MMM dd").format(DateTime.now());
 
-    const double spacing = 16;
-    const double smallSpacing = 8;
-
     final theme = Theme.of(context);
 
     final filteredTasks = tasks.where((task) {
@@ -48,14 +46,14 @@ class _HomeScreenState extends State<HomeScreen> {
       backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: AppSpacing.screenPadding,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               // 👋 HEADER
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(10),
+                padding: EdgeInsets.all(AppSpacing.md), // ✅ FIXED
                 decoration: BoxDecoration(
                   color: theme.cardColor,
                   borderRadius: BorderRadius.circular(16),
@@ -68,19 +66,14 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         Text(
                           "${l10n.hello}, Divya",
-                          style: TextStyle(
-                            fontSize: 20,
-                            fontWeight: FontWeight.bold,
-                            color: theme.textTheme.bodyLarge?.color,
-                          ),
+                          style: theme.textTheme.headlineMedium,
                         ),
-                        SizedBox(height: smallSpacing),
+                        AppSpacing.hSmall,
                         Text(
                           "${l10n.today}, $todayDate",
-                          style: TextStyle(
+                          style: theme.textTheme.bodyMedium?.copyWith(
                             color: theme.textTheme.bodyMedium?.color
                                 ?.withOpacity(0.6),
-                            fontSize: 14,
                           ),
                         ),
                       ],
@@ -94,26 +87,25 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              SizedBox(height: spacing),
+              AppSpacing.hMedium,
 
               // 🔍 SEARCH
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 16),
+                padding:
+                    EdgeInsets.symmetric(horizontal: AppSpacing.md), // ✅ FIXED
                 decoration: BoxDecoration(
                   color: theme.cardColor,
                   borderRadius: BorderRadius.circular(30),
                 ),
                 child: TextField(
-                  style: TextStyle(
-                    color: theme.textTheme.bodyMedium?.color,
-                  ),
+                  style: theme.textTheme.bodyMedium,
                   onChanged: (val) =>
                       setState(() => search = val.toLowerCase()),
                   decoration: InputDecoration(
                     icon: Icon(Icons.search, color: theme.colorScheme.primary),
                     hintText: l10n.searchTasks,
-                    hintStyle: TextStyle(
+                    hintStyle: theme.textTheme.bodyMedium?.copyWith(
                       color:
                           theme.textTheme.bodyMedium?.color?.withOpacity(0.5),
                     ),
@@ -122,12 +114,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              const SizedBox(height: 12),
+              AppSpacing.hSmall,
 
               // 🔽 FILTER
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.all(8),
+                padding: EdgeInsets.all(AppSpacing.sm), // ✅ FIXED
                 decoration: BoxDecoration(
                   color: theme.cardColor,
                   borderRadius: BorderRadius.circular(16),
@@ -158,7 +150,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         onTap: () => setState(() => filter = f),
                         child: Container(
                           margin: const EdgeInsets.symmetric(horizontal: 3),
-                          padding: const EdgeInsets.symmetric(vertical: 6),
+                          padding: EdgeInsets.symmetric(
+                              vertical: AppSpacing.sm), // ✅ FIXED
                           decoration: BoxDecoration(
                             color: bgColor,
                             borderRadius: BorderRadius.circular(12),
@@ -168,18 +161,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             children: [
                               Text(
                                 label.toUpperCase(),
-                                style: const TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
+                                style: theme.textTheme.bodySmall?.copyWith(
                                   color: Colors.white,
+                                  fontWeight: FontWeight.bold,
                                 ),
                               ),
                               const SizedBox(height: 4),
                               Text(
                                 count.toString(),
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.w600,
+                                style: theme.textTheme.titleMedium?.copyWith(
                                   color: Colors.white,
                                 ),
                               ),
@@ -192,7 +182,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
               ),
 
-              SizedBox(height: spacing),
+              AppSpacing.hMedium,
 
               // 📋 TASK LIST
               Expanded(
@@ -200,9 +190,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     ? Center(
                         child: Text(
                           l10n.noTasksFound,
-                          style: TextStyle(
-                            color: theme.textTheme.bodyMedium?.color,
-                          ),
+                          style: theme.textTheme.bodyMedium,
                         ),
                       )
                     : ListView.builder(
@@ -211,7 +199,8 @@ class _HomeScreenState extends State<HomeScreen> {
                           final task = filteredTasks[i];
 
                           return Padding(
-                            padding: const EdgeInsets.only(bottom: 12),
+                            padding: EdgeInsets.only(
+                                bottom: AppSpacing.sm), // ✅ FIXED
                             child:
                                 TaskCard(task: task, index: tasks.indexOf(task))
                                     .animate()
@@ -245,7 +234,9 @@ class _HomeScreenState extends State<HomeScreen> {
         icon: const Icon(Icons.add, color: Colors.white),
         label: Text(
           l10n.addTask,
-          style: const TextStyle(color: Colors.white),
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: Colors.white,
+          ),
         ),
       ).animate().scale(duration: 300.ms),
     );

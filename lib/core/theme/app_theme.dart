@@ -26,10 +26,42 @@ class AppTheme {
       ),
     ),
 
-    // ✅ Text
+    // ✅ TEXT THEME (🔥 FULL SYSTEM)
     textTheme: const TextTheme(
-      bodyMedium: TextStyle(color: AppColors.lightText),
-      bodyLarge: TextStyle(color: AppColors.lightText),
+      // 🔥 HEADINGS
+      headlineLarge: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: AppColors.lightText,
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w600,
+        color: AppColors.lightText,
+      ),
+
+      // 🧩 SUB HEADING
+      titleMedium: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        color: AppColors.lightText,
+      ),
+
+      // 📄 BODY
+      bodyLarge: TextStyle(
+        fontSize: 14,
+        color: AppColors.lightText,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 13,
+        color: AppColors.lightText,
+      ),
+
+      // 🧾 SMALL TEXT
+      bodySmall: TextStyle(
+        fontSize: 12,
+        color: Colors.grey,
+      ),
     ),
 
     // ✅ Colors
@@ -39,12 +71,13 @@ class AppTheme {
     ),
   );
 
+  // 🌙 DARK THEME
   static ThemeData dark = ThemeData(
     useMaterial3: true,
     brightness: Brightness.dark,
     fontFamily: 'Roboto',
 
-    // 🎯 SCREEN BACKGROUND (BLACK)
+    // 🎯 SCREEN BACKGROUND
     scaffoldBackgroundColor: Colors.black,
 
     // 🧭 APP BAR
@@ -54,23 +87,51 @@ class AppTheme {
       foregroundColor: Colors.white,
     ),
 
-    // 🎯 CARD (GREY BOXES)
+    // 🎯 CARD
     cardTheme: CardThemeData(
-      color: const Color(0xFF1E1E1E), // ✅ grey card
+      color: const Color(0xFF1E1E1E),
       elevation: 0,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
     ),
 
-    // 🔤 TEXT (WHITE)
+    // ✅ TEXT THEME (🔥 FULL SYSTEM)
     textTheme: const TextTheme(
-      bodyLarge: TextStyle(
-        color: Colors.white, // ✅ main text
+      // 🔥 HEADINGS
+      headlineLarge: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: Colors.white,
+      ),
+      headlineMedium: TextStyle(
+        fontSize: 20,
         fontWeight: FontWeight.w600,
+        color: Colors.white,
+      ),
+
+      // 🧩 SUB HEADING
+      titleMedium: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
+        color: Color(0xFFE0E0E0),
+      ),
+
+      // 📄 BODY
+      bodyLarge: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: Colors.white,
       ),
       bodyMedium: TextStyle(
-        color: Color(0xFFB0B0B0), // ✅ light grey subtitle
+        fontSize: 13,
+        color: Color(0xFFB0B0B0),
+      ),
+
+      // 🧾 SMALL TEXT
+      bodySmall: TextStyle(
+        fontSize: 12,
+        color: Color(0xFF808080),
       ),
     ),
 
@@ -78,7 +139,7 @@ class AppTheme {
     colorScheme: const ColorScheme.dark(
       primary: Color(0xFF00E5A8),
       secondary: Color(0xFF00E5A8),
-      surface: Color(0xFF1E1E1E), // match card color
+      surface: Color(0xFF1E1E1E),
     ),
   );
 }
